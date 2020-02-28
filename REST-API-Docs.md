@@ -1,9 +1,4 @@
-# pick-a-park-api
-[Specification JSON](/api-spec)
-
 RESTful API for the Unicam SPM project "Pick-a-Park"
-
-## Version: 1.0.0
 
 ### POST /api/users/register
 
@@ -77,7 +72,7 @@ RESTful API for the Unicam SPM project "Pick-a-Park"
 | Method | POST |
 | Request Content Type |  |
 | Response Content Type | <table><tr><td>application/text</td></tr><tr><td>application/json</td></tr></table> |
-| Request header | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr><td>'Cookie'</td><td>string</td><td>auth_token</td></tr></tr></table> |
+| Request header | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr><td>'Cookie'</td><td>string</td><td>Token identifying the user</td></tr></tr></table> |
 | Request body | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
 | Path parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
 | Query parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
@@ -114,53 +109,54 @@ RESTful API for the Unicam SPM project "Pick-a-Park"
 | Response body | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr><td>200 OK</td><td>string</td><td>Text message confirming the payment is cancelled</td></tr></tr></table> |
 
 ### <del>GET /api/directions</del>
-#### This service is deprecated, see [POST /api/pay](#post-apipay)
+#### The functionality of this service has been integrated inside [POST /api/pay](#post-apipay)
 
 | Parameters | Description |
 | ---- | ---------- |
-| Name | Sign-up service for users |
-| Description | /api/directions |
+| Name | GET /api/directions |
+| Description | Retrieve the route path to destination |
 | Resource URI | /api/directions |
 | Method | GET |
-| Request Content Type | ----- |
-| Response Content Type | ---- |
-| Request body | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Path parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Query parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Response body | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Request Content Type |  |
+| Response Content Type | application/text |
+| Request header | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>'Cookie'</td><td>string</td><td>The identifier of the request</td></tr></table> |
+| Request body | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Path parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Query parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>string</td><td>The url to be redirected to with the route path</td></tr></table> |
 
 
-### <del>GET /api/place/autocomplete/</del>{output}
+### <del>GET /api/place/autocomplete/{output}</del>
 #### This service has been replaced by Google Maps Autocomplete
 
 | Parameters | Description |
 | ---- | ---------- |
-| Name | Sign-up service for users |
-| Description | /api/place/autocomplete/{output} |
+| Name | GET /api/place/autocomplete/{output} |
+| Description | Autocomplete a partial input location string |
 | Resource URI | /api/place/autocomplete/{output} |
 | Method | GET |
-| Request Content Type | ----- |
-| Response Content Type | ---- |
-| Request body | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Path parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Query parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Response body | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Request Content Type |  |
+| Response Content Type | application/text |
+| Request body | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Path parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>output</td><td>string</td><td>The format of the result</td></tr></table> |
+| Query parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>term</td><td>string</td><td>The partial input location</td></tr></table> |
+| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td>List containing the possible autocomplete for term</td></tr><tr><td>400 Bad Request</td><td>string</td><td>Text message regarding why the request is malformed, usually caused by missing data or malformed data in query</td></tr></table> |
 
 ### <del>GET /api/place/distance</del>
 #### This service has been converted into a function and used in the request
 
 | Parameters | Description |
 | ---- | ---------- |
-| Name | Sign-up service for users |
-| Description | /api/place/distance |
+| Name | GET /api/place/distance |
+| Description | Calculate the distance between two locations |
 | Resource URI | /api/place/distance |
 | Method | GET |
-| Request Content Type | ----- |
-| Response Content Type | ---- |
-| Request body | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Path parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Query parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Response body | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Request Content Type |  |
+| Response Content Type | application/text |
+| Request body | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Path parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Query parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>stLat</td><td>number</td><td>The latitute of the starting location</td></tr><tr><td>stLng</td><td>number</td><td>The longitude of the starting location</td></tr><tr><td>tgLat</td><td>number</td><td>The latitude of the target location</td></tr><tr><td>tgLng</td><td>number</td><td>The longitude of the target location</td></tr></table> |
+| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>number</td><td>The distance between the two locations</td></tr></table> |
 
 ### POST /api/place/tracking
 
@@ -209,7 +205,7 @@ RESTful API for the Unicam SPM project "Pick-a-Park"
 | Request body | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
 | Path parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
 | Query parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td></td></tr><tr><td>403 Forbidden</td><td>string</td><td></td></tr><tr><td>404 Not Found</td><td>string</td><td></td></tr><tr><td>500 Internal Server Error</td><td>string</td><td></td></tr></table> |
+| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td>List of the retrieved municipalities</td></tr><tr><td>403 Forbidden</td><td>string</td><td>Text message warning the user it is not authorized to use the service</td></tr><tr><td>404 Not Found</td><td>string</td><td>Warning if unable to identify the municipality when cookie is missing</td></tr><tr><td>500 Internal Server Error</td><td>string</td><td>Text message regarding all internal errors not caused by the request format</td></tr></table> |
 
 ### PUT /api/dashboard/municipalities
 
@@ -225,7 +221,7 @@ RESTful API for the Unicam SPM project "Pick-a-Park"
 | Request body | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>pricePerMinute</td><td>number</td><td>The new price to replace the old one</td></tr></table> |
 | Path parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
 | Query parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td></td></tr><tr><td>403 Forbidden</td><td>string</td><td></td></tr><tr><td>404 Not Found</td><td>string</td><td></td></tr><tr><td>500 Internal Server Error</td><td>string</td><td></td></tr></table> |
+| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td>The updated municipality</td></tr><tr><td>403 Forbidden</td><td>string</td><td>Text message warning the user it is not authorized to use the service</td></tr><tr><td>404 Not Found</td><td>string</td><td>Warning if unable to identify the municipality when cookie is missing</td></tr><tr><td>500 Internal Server Error</td><td>string</td><td>Text message regarding all internal errors not caused by the request format</td></tr></table> |
 
 ### GET /api/dashboard/municipalities/tasks
 
@@ -255,8 +251,8 @@ RESTful API for the Unicam SPM project "Pick-a-Park"
 | Request header | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>'Cookie'</td><td>string</td><td>Token authorization of the user and domain</td></tr></table> |
 | Request body | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
 | Path parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Query parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>detailed</td><td>boolean</td><td>Specify if the municipality postcode must be replaced with its name</td></tr></table> |
-| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td></td></tr><tr><td>403 Forbidden</td><td>string</td><td></td></tr><tr><td>404 Not Found</td><td>string</td><td></td></tr><tr><td>500 Internal Server Error</td><td>string</td><td></td></tr></table> |
+| Query parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>detailed</td><td>boolean</td><td>Specify if the municipality id must be replaced with its name</td></tr></table> |
+| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td>List of parking places</td></tr><tr><td>403 Forbidden</td><td>string</td><td>Text message warning the user it is not authorized to use the service</td></tr><tr><td>404 Not Found</td><td>string</td><td>Warning if unable to identify the municipality when cookie is missing</td></tr><tr><td>500 Internal Server Error</td><td>string</td><td>Text message regarding all internal errors not caused by the request format</td></tr></table> |
 
 ### POST /api/dashboard/parkingplaces
 
@@ -269,10 +265,10 @@ RESTful API for the Unicam SPM project "Pick-a-Park"
 | Request Content Type | application/json |
 | Response Content Type | <table><tr><td>application/text</td></tr><tr><td>application/json</td></tr></table> |
 | Request header | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>'Cookie'</td><td>string</td><td>Token authorization of the user and domain</td></tr></table> |
-| Request body | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Request body | <table><tr><th>Parameter</th><th>Type</th><th>Description</th></tr><tr><td>municipality</td><td>string</td><td>ID of the municipality in which the parking place will be located<td></tr><tr><td>location</td><td>object</td><td>JSON object with latitude, longitude and street address of the parking place</td></tr><tr><td>date</td><td>Date/string</td><td>The time at which the parking place has been added</td></tr><tr><td>status</td><td>string</td><td>The status of the parking place</td></tr></table> |
 | Path parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
 | Query parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td></td></tr><tr><td>403 Forbidden</td><td>string</td><td></td></tr><tr><td>404 Not Found</td><td>string</td><td></td></tr><tr><td>500 Internal Server Error</td><td>string</td><td></td></tr></table> |
+| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td>The added parking place</td></tr><tr><td>403 Forbidden</td><td>string</td><td>Text message warning the user it is not authorized to use the service</td></tr><tr><td>400 Bad Request</td><td>string</td><td>Text message regarding why the request is malformed, usually caused by missing data or malformed data in body</td></tr><tr><td>500 Internal Server Error</td><td>string</td><td>Text message regarding all internal errors not caused by the request format</td></tr></table> |
 
 ### GET /api/dashboard/parkingplaces/{postcode}
 
@@ -283,12 +279,12 @@ RESTful API for the Unicam SPM project "Pick-a-Park"
 | Resource URI | /api/dashboard/parkingplaces/{postcode} |
 | Method | GET |
 | Request Content Type |  |
-| Response Content Type | ---- |
+| Response Content Type | <table><tr><td>application/text</td></tr><tr><td>application/json</td></tr></table> |
 | Request header | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>'Cookie'</td><td>string</td><td>Token authorization of the user</td></tr></table> |
 | Request body | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
 | Path parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>postcode</td><td>number</td><td>The postcode of the municipality</td></tr></table> |
 | Query parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td></td></tr><tr><td>403 Forbidden</td><td>string</td><td></td></tr><tr><td>404 Not Found</td><td>string</td><td></td></tr><tr><td>500 Internal Server Error</td><td>string</td><td></td></tr></table> |
+| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td>List of the parking places</td></tr><tr><td>403 Forbidden</td><td>string</td><td>Text message warning the user it is not authorized to use the service</td></tr><tr><td>404 Not Found</td><td>string</td><td>Warning if unable to identify the municipality</td></tr><tr><td>500 Internal Server Error</td><td>string</td><td>Text message regarding all internal errors not caused by the request format</td></tr></table> |
 
 ### POST /api/dashboard/parkingplaces/{postcode}
 
@@ -300,12 +296,12 @@ RESTful API for the Unicam SPM project "Pick-a-Park"
 | Resource URI | /api/dashboard/parkingplaces/{postcode} |
 | Method | POST |
 | Request Content Type | application/json |
-| Response Content Type | ---- |
-| Request header | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>'Cookie'</td><td>string</td><td>Token authorization of the user and domain</td></tr></table> |
-| Request body | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Path parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Response Content Type | <table><tr><td>application/text</td></tr><tr><td>application/json</td></tr></table> |
+| Request header | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>'Cookie'</td><td>string</td><td>Token authorization of the user</td></tr></table> |
+| Request body | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>municipality</td><td>string</td><td>The identifier of the municipality</td></tr><tr><td>location</td><td>JSON</td><td>object containing the latitude, longitude and street address of the parking place</td></tr></table> |
+| Path parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>postcode</td><td>number</td><td>The postcode of the municipality</td></tr></table> |
 | Query parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td></td></tr><tr><td>403 Forbidden</td><td>string</td><td></td></tr><tr><td>404 Not Found</td><td>string</td><td></td></tr><tr><td>500 Internal Server Error</td><td>string</td><td></td></tr></table> |
+| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td>The added parking place</td></tr><tr><td>400 Bad Request</td><td>string</td><td>Text message regarding why the request is malformed, usually caused by missing data or malformed data in body</td></tr><tr><td>403 Forbidden</td><td>string</td><td>Text message warning the user it is not authorized to use the service</td></tr><tr><td>404 Not Found</td><td>string</td><td>Warning if unable to identify the municipality</td></tr><tr><td>500 Internal Server Error</td><td>string</td><td>Text message regarding all internal errors not caused by the request format</td></tr></table> |
 
 ### GET /api/dashboard/parkingplaces/{postcode}/{address}
 
@@ -315,390 +311,407 @@ RESTful API for the Unicam SPM project "Pick-a-Park"
 | Description | Retrieve a parking place from the specified municipality and street address |
 | Resource URI | /api/dashboard/parkingplaces/{postcode}/{address} |
 | Method | GET |
-| Request Content Type | ----- |
-| Response Content Type | ---- |
-| Request body | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Path parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Request Content Type |  |
+| Response Content Type | <table><tr><td>application/text</td></tr><tr><td>application/json</td></tr></table> |
+| Request header | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>'Cookie'</td><td>string</td><td>Token authorization of the user and domain</td></tr></table> |
+| Request body | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Path parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>postcode</td><td>number</td><td>The postcode of the municipality</td></tr><tr><td>address</td><td>string</td><td>The street address of the parking place</td></tr></table> |
 | Query parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td></td></tr><tr><td>403 Forbidden</td><td>string</td><td></td></tr><tr><td>404 Not Found</td><td>string</td><td></td></tr><tr><td>500 Internal Server Error</td><td>string</td><td></td></tr></table> |
+| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td>The requested parking place</td></tr><tr><td>403 Forbidden</td><td>string</td><td>Text message warning the user it is not authorized to use the service</td></tr><tr><td>404 Not Found</td><td>string</td><td>Warning if unable to identify the municipality</td></tr><tr><td>500 Internal Server Error</td><td>string</td><td>Text message regarding all internal errors not caused by the request format</td></tr></table> |
 
 ### PUT /api/dashboard/parkingplaces/{postcode}/{address}
 
 | Parameters | Description |
 | ---- | ---------- |
-| Name | Sign-up service for users |
-| Description | /api/dashboard/parkingplaces/{postcode}/{address} |
+| Name | PUT /api/dashboard/parkingplaces/{postcode}/{address} |
+| Description | Update a parking place from the specified municipality and street address |
 | Resource URI | /api/dashboard/parkingplaces/{postcode}/{address} |
 | Method | PUT |
-| Request Content Type | ----- |
-| Response Content Type | ---- |
-| Request body | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Path parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Query parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td></td></tr><tr><td>403 Forbidden</td><td>string</td><td></td></tr><tr><td>404 Not Found</td><td>string</td><td></td></tr><tr><td>500 Internal Server Error</td><td>string</td><td></td></tr></table> |
+| Request Content Type | application/json |
+| Response Content Type | <table><tr><td>application/text</td></tr><tr><td>application/json</td></tr></table> |
+| Request header | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>'Cookie'</td><td>string</td><td>Token authorization of the user</td></tr></table> |
+| Request body | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr><td>location</td><td>JSON</td><td>The new location for the parking place</td></tr></tr></table> |
+| Path parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>postcode</td><td>string</td><td>The postcode referring a municipality</td></tr><tr><td>address</td><td>string</td><td>The street address of the parking place to update</td></tr></table> |
+| Query parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td>The updated parking place</td></tr><tr><td>403 Forbidden</td><td>string</td><td>Text message warning the user it is not authorized to use the service</td></tr><tr><td>404 Not Found</td><td>string</td><td>Warning if unable to identify the municipality</td></tr><tr><td>500 Internal Server Error</td><td>string</td><td>Text message regarding all internal errors not caused by the request format</td></tr></table> |
 
-#### DELETE
-##### Summary:
 
 ### DELETE /api/dashboard/parkingplaces/{postcode}/{address}
 
 | Parameters | Description |
 | ---- | ---------- |
-| Name | Sign-up service for users |
-| Description | /api/dashboard/parkingplaces/{postcode}/{address} |
+| Name | DELETE /api/dashboard/parkingplaces/{postcode}/{address} |
+| Description | Delete a parking place from the specified municipality and street address |
 | Resource URI | /api/dashboard/parkingplaces/{postcode}/{address} |
 | Method | DELETE |
-| Request Content Type | ----- |
-| Response Content Type | ---- |
-| Request body | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Path parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Query parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td></td></tr><tr><td>403 Forbidden</td><td>string</td><td></td></tr><tr><td>404 Not Found</td><td>string</td><td></td></tr><tr><td>500 Internal Server Error</td><td>string</td><td></td></tr></table> |
+| Request Content Type |  |
+| Response Content Type | <table><tr><td>application/text</td></tr><tr><td>application/json</td></tr></table> |
+| Request header | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>'Cookie'</td><td>string</td><td>Token authorization of the user</td></tr></table> |
+| Request body | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Path parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>postcode</td><td>string</td><td>The postcode referring a municipality</td></tr><tr><td>address</td><td>string</td><td>The street address of the parking place to update</td></tr></table> |
+| Query parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td>The deleted parking place</td></tr><tr><td>403 Forbidden</td><td>string</td><td>Text message warning the user it is not authorized to use the service</td></tr><tr><td>404 Not Found</td><td>string</td><td>Warning if unable to identify the municipality</td></tr><tr><td>500 Internal Server Error</td><td>string</td><td>Text message regarding all internal errors not caused by the request format</td></tr></table> |
 
 ### POST /api/dashboard/sensors/{postcode}/{address}
 
 | Parameters | Description |
 | ---- | ---------- |
-| Name | Sign-up service for users |
-| Description | /api/dashboard/sensors/{postcode}/{address} |
+| Name | POST /api/dashboard/sensors/{postcode}/{address} |
+| Description | Add a new sensor in the parking place located in the specified municipality at the specified street address |
 | Resource URI | /api/dashboard/sensors/{postcode}/{address} |
 | Method | POST |
-| Request Content Type | ----- |
-| Response Content Type | ---- |
-| Request body | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Path parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Query parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td></td></tr><tr><td>403 Forbidden</td><td>string</td><td></td></tr><tr><td>404 Not Found</td><td>string</td><td></td></tr><tr><td>500 Internal Server Error</td><td>string</td><td></td></tr></table> |
+| Request Content Type | application/json |
+| Response Content Type | <table><tr><td>application/text</td></tr><tr><td>application/json</td></tr></table> |
+| Request header | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>'Cookie'</td><td>string</td><td>Token authorization of the user</td></tr></table> |
+| Request body | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>parkingplace</td><td>string</td><td>identifier of the parking place that will receive the sensor</td></tr><tr><td>ipAddress</td><td>string</td><td>IP Address of the controller to which the sensor is linked</td></tr><tr><td>position</td><td>number</td><td>In which side of the parking place the sensor is placed</td></tr></table> |
+| Path parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>postcode</td><td>string</td><td>The postcode referring a municipality</td></tr><tr><td>address</td><td>string</td><td>The street address of the parking place to update</td></tr></table> |
+| Query parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON w/ cookie</td><td>The added sensor</td></tr><tr><td>400 Bad Request</td><td>string</td><td>Text message regarding why the request is malformed, usually caused by missing data or malformed data in body</td></tr><tr><td>403 Forbidden</td><td>string</td><td>Text message warning the user it is not authorized to use the service</td></tr><tr><td>404 Not Found</td><td>string</td><td>Warning if unable to identify the municipality</td></tr><tr><td>500 Internal Server Error</td><td>string</td><td>Text message regarding all internal errors not caused by the request format</td></tr></table> |
 
 ### GET /api/dashboard/sensors/{postcode}/{address}
 
 | Parameters | Description |
 | ---- | ---------- |
-| Name | Sign-up service for users |
-| Description | /api/dashboard/sensors/{postcode}/{address} |
+| Name | GET /api/dashboard/sensors/{postcode}/{address} |
+| Description | Retrieve all sensors from the specific parking place located in the specified municipality at the specified street address |
 | Resource URI | /api/dashboard/sensors/{postcode}/{address} |
 | Method | GET |
-| Request Content Type | ----- |
-| Response Content Type | ---- |
-| Request body | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Path parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Query parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td></td></tr><tr><td>403 Forbidden</td><td>string</td><td></td></tr><tr><td>404 Not Found</td><td>string</td><td></td></tr><tr><td>500 Internal Server Error</td><td>string</td><td></td></tr></table> |
+| Request Content Type |  |
+| Response Content Type | <table><tr><td>application/text</td></tr><tr><td>application/json</td></tr></table> |
+| Request header | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>'Cookie'</td><td>string</td><td>Token authorization of the user</td></tr></table> |
+| Request body | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Path parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>postcode</td><td>string</td><td>The postcode referring a municipality</td></tr><tr><td>address</td><td>string</td><td>The street address of the parking place to update</td></tr></table> |
+| Query parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td>List of retrieved sensors</td></tr><tr><td>403 Forbidden</td><td>string</td><td>Text message warning the user it is not authorized to use the service</td></tr><tr><td>404 Not Found</td><td>string</td><td>Warning if unable to identify the municipality</td></tr><tr><td>500 Internal Server Error</td><td>string</td><td>Text message regarding all internal errors not caused by the request format</td></tr></table> |
 
 ### GET /api/dashboard/sensors/{postcode}/{address}/{position}
 
 | Parameters | Description |
 | ---- | ---------- |
-| Name | Sign-up service for users |
-| Description | /api/dashboard/sensors/{postcode}/{address}/{position} |
+| Name | GET /api/dashboard/sensors/{postcode}/{address}/{position} |
+| Description | Retrieve a single sensor from a specific position in the specific parking place located in the specified municipality and the specified street address |
 | Resource URI | /api/dashboard/sensors/{postcode}/{address}/{position} |
 | Method | GET |
-| Request Content Type | ----- |
-| Response Content Type | ---- |
-| Request body | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Path parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Query parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td></td></tr><tr><td>403 Forbidden</td><td>string</td><td></td></tr><tr><td>404 Not Found</td><td>string</td><td></td></tr><tr><td>500 Internal Server Error</td><td>string</td><td></td></tr></table> |
+| Request Content Type |  |
+| Response Content Type | <table><tr><td>application/text</td></tr><tr><td>application/json</td></tr></table> |
+| Request header | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>'Cookie'</td><td>string</td><td>Token authorization of the user</td></tr></table> |
+| Request body | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Path parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>postcode</td><td>string</td><td>The postcode referring a municipality</td></tr><tr><td>address</td><td>string</td><td>The street address of the parking place to update</td></tr><tr><td>position</td><td>number</td><td>The side of the parking place on which the sensor is placed</td></tr></table> |
+| Query parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td>The requested sensor</td></tr><tr><td>403 Forbidden</td><td>string</td><td>Text message warning the user it is not authorized to use the service</td></tr><tr><td>404 Not Found</td><td>string</td><td>Warning if unable to identify the municipality</td></tr><tr><td>500 Internal Server Error</td><td>string</td><td>Text message regarding all internal errors not caused by the request format</td></tr></table> |
 
 ### PUT /api/dashboard/sensors/{postcode}/{address}/{position}
 
 | Parameters | Description |
 | ---- | ---------- |
-| Name | Sign-up service for users |
-| Description | /api/dashboard/sensors/{postcode}/{address}/{position} |
+| Name | PUT /api/dashboard/sensors/{postcode}/{address}/{position} |
+| Description | Update the specific sensor in the specific location at the specified parking place located in the specified municipality at the specified street address |
 | Resource URI | /api/dashboard/sensors/{postcode}/{address}/{position} |
 | Method | PUT |
-| Request Content Type | ----- |
-| Response Content Type | ---- |
-| Request body | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Path parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Query parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td></td></tr><tr><td>403 Forbidden</td><td>string</td><td></td></tr><tr><td>404 Not Found</td><td>string</td><td></td></tr><tr><td>500 Internal Server Error</td><td>string</td><td></td></tr></table> |
+| Request Content Type | application/json |
+| Response Content Type | <table><tr><td>application/text</td></tr><tr><td>application/json</td></tr></table> |
+| Request header | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>'Cookie'</td><td>string</td><td>Token authorization of the user</td></tr></table> |
+| Request body | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><tr><td>ipAddress</td><td>string</td><td>IP Address of the controller to which the sensor is linked</td></tr><tr><td>position</td><td>number</td><td>In which side of the parking place the sensor is placed</td></tr></table> |
+| Path parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>postcode</td><td>string</td><td>The postcode referring a municipality</td></tr><tr><td>address</td><td>string</td><td>The street address of the parking place to update</td></tr><tr><td>position</td><td>number</td><td>The side of the parking place on which the sensor is placed</td></tr></table> |
+| Query parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td>The updated sensor</td></tr><tr><td>400 Bad Request</td><td>string</td><td>Text message regarding why the request is malformed, usually caused by missing data or malformed data in body</td></tr><tr><td>403 Forbidden</td><td>string</td><td>Text message warning the user it is not authorized to use the service</td></tr><tr><td>404 Not Found</td><td>string</td><td>Warning if unable to identify the municipality</td></tr><tr><td>500 Internal Server Error</td><td>string</td><td>Text message regarding all internal errors not caused by the request format</td></tr></table> |
 
 ### DELETE /api/dashboard/sensors/{postcode}/{address}/{position}
 
 | Parameters | Description |
 | ---- | ---------- |
-| Name | Sign-up service for users |
-| Description | /api/dashboard/sensors/{postcode}/{address}/{position} |
+| Name | DELETE /api/dashboard/sensors/{postcode}/{address}/{position} |
+| Description | Remove the sensor from the specific parking place at the specified position located in the specified municipality at the specified street address |
 | Resource URI | /api/dashboard/sensors/{postcode}/{address}/{position} |
 | Method | DELETE |
-| Request Content Type | ----- |
-| Response Content Type | ---- |
-| Request body | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Path parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Query parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td></td></tr><tr><td>403 Forbidden</td><td>string</td><td></td></tr><tr><td>404 Not Found</td><td>string</td><td></td></tr><tr><td>500 Internal Server Error</td><td>string</td><td></td></tr></table> |
+| Request Content Type |  |
+| Response Content Type | <table><tr><td>application/text</td></tr><tr><td>application/json</td></tr></table> |
+| Request header | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>'Cookie'</td><td>string</td><td>Token authorization of the user</td></tr></table> |
+| Request body | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Path parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>postcode</td><td>string</td><td>The postcode referring a municipality</td></tr><tr><td>address</td><td>string</td><td>The street address of the parking place to update</td></tr><tr><td>position</td><td>number</td><td>The side of the parking place on which the sensor is placed</td></tr></table> |
+| Query parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td>The deleted sensor</td></tr><tr><td>403 Forbidden</td><td>string</td><td>Text message warning the user it is not authorized to use the service</td></tr><tr><td>404 Not Found</td><td>string</td><td>Warning if unable to identify the municipality</td></tr><tr><td>500 Internal Server Error</td><td>string</td><td>Text message regarding all internal errors not caused by the request format</td></tr></table> |
 
 ### GET /api/dashboard/officers
 
 | Parameters | Description |
 | ---- | ---------- |
-| Name | Sign-up service for users |
-| Description | /api/dashboard/officers |
+| Name | GET /api/dashboard/officers |
+| Description | Retrieve all police officers from a municipality |
 | Resource URI | /api/dashboard/officers |
 | Method | GET |
-| Request Content Type | ----- |
-| Response Content Type | ---- |
-| Request body | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Path parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Query parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td></td></tr><tr><td>403 Forbidden</td><td>string</td><td></td></tr><tr><td>404 Not Found</td><td>string</td><td></td></tr><tr><td>500 Internal Server Error</td><td>string</td><td></td></tr></table> |
+| Request Content Type |  |
+| Response Content Type | <table><tr><td>application/text</td></tr><tr><td>application/json</td></tr></table> |
+| Request header | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>'Cookie'</td><td>string</td><td>Token authorization of the user and domain</td></tr></table> |
+| Request body | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Path parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Query parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>detailed</td><td>boolean</td><td>Specify if the municipality id must be replaced with its name</td></tr></table> |
+| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td>The list of officers</td></tr><tr><td>403 Forbidden</td><td>string</td><td>Text message warning the user it is not authorized to use the service</td></tr><tr><td>404 Not Found</td><td>string</td><td>Warning if unable to identify the municipality</td></tr><tr><td>500 Internal Server Error</td><td>string</td><td>Text message regarding all internal errors not caused by the request format</td></tr></table> |
 
 ### POST /api/dashboard/officers
 
 | Parameters | Description |
 | ---- | ---------- |
-| Name | Sign-up service for users |
-| Description | /api/dashboard/officers |
+| Name | POST /api/dashboard/officers |
+| Description | Add a new police officer in a municipality |
 | Resource URI | /api/dashboard/officers |
 | Method | POST |
-| Request Content Type | ----- |
-| Response Content Type | ---- |
-| Request body | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Path parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Query parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td></td></tr><tr><td>403 Forbidden</td><td>string</td><td></td></tr><tr><td>404 Not Found</td><td>string</td><td></td></tr><tr><td>500 Internal Server Error</td><td>string</td><td></td></tr></table> |
+| Request Content Type | application/json |
+| Response Content Type | <table><tr><td>application/text</td></tr><tr><td>application/json</td></tr></table> |
+| Request header | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>'Cookie'</td><td>string</td><td>Token authorization of the user and domain</td></tr></table> |
+| Request body | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>name</td><td>string</td><td>The name of the police officer</td></tr></tr><td>email</td><td>string w/ format</td><td>The email of the police officer</td></tr></tr><td>password</td><td>string w/ constraints</td><td>The password of the police officer</td></tr></tr><td>badge</td><td>string</td><td>The badge identifying the police officer</td></tr></tr></table> |
+| Path parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Query parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td>The added police officer</td></tr><tr><td>403 Forbidden</td><td>string</td><td>Text message warning the user it is not authorized to use the service</td></tr><tr><td>400 Bad Request</td><td>string</td><td>Text message regarding why the request is malformed, usually caused by missing data or malformed data in body</td></tr><tr><td>500 Internal Server Error</td><td>string</td><td>Text message regarding all internal errors not caused by the request format</td></tr></table> |
 
 ### GET /api/dashboard/officers/{postcode}
 
 | Parameters | Description |
 | ---- | ---------- |
-| Name | Sign-up service for users |
-| Description | /api/dashboard/officers/{postcode} |
+| Name | GET /api/dashboard/officers/{postcode} |
+| Description | Retrieve all police officers from the explicitly specified municipality |
 | Resource URI | /api/dashboard/officers/{postcode} |
 | Method | GET |
-| Request Content Type | ----- |
-| Response Content Type | ---- |
-| Request body | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Path parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Query parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td></td></tr><tr><td>403 Forbidden</td><td>string</td><td></td></tr><tr><td>404 Not Found</td><td>string</td><td></td></tr><tr><td>500 Internal Server Error</td><td>string</td><td></td></tr></table> |
+| Request Content Type |  |
+| Response Content Type | <table><tr><td>application/text</td></tr><tr><td>application/json</td></tr></table> |
+| Request header | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>'Cookie'</td><td>string</td><td>Token authorization of the user</td></tr></table> |
+| Request body | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Path parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr><td>postcode</td><td>string</td><td>The postcode referring a municipality</td></tr></tr></table> |
+| Query parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td>The list of police officers</td></tr><tr><td>403 Forbidden</td><td>string</td><td>Text message warning the user it is not authorized to use the service</td></tr><tr><td>404 Not Found</td><td>string</td><td>Warning if unable to identify the municipality</td></tr><tr><td>500 Internal Server Error</td><td>string</td><td>Text message regarding all internal errors not caused by the request format</td></tr></table> |
 
 ### POST /api/dashboard/officers/{postcode}
 
 | Parameters | Description |
 | ---- | ---------- |
-| Name | Sign-up service for users |
-| Description | /api/dashboard/officers/{postcode} |
+| Name | POST /api/dashboard/officers/{postcode} |
+| Description | Add a new police officer in the explicitly specified municipality |
 | Resource URI | /api/dashboard/officers/{postcode} |
 | Method | POST |
-| Request Content Type | ----- |
-| Response Content Type | ---- |
-| Request body | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Path parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Request Content Type | application/json |
+| Response Content Type | <table><tr><td>application/text</td></tr><tr><td>application/json</td></tr></table> |
+| Request header | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>'Cookie'</td><td>string</td><td>Token authorization of the user</td></tr></table> |
+| Request body | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>name</td><td>string</td><td>The name of the police officer</td></tr></tr><td>email</td><td>string w/ format</td><td>The email of the police officer</td></tr></tr><td>password</td><td>string w/ constraints</td><td>The password of the police officer</td></tr></tr><td>badge</td><td>string</td><td>The badge identifying the police officer</td></tr></tr></table> |
+| Path parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr><td>postcode</td><td>string</td><td>The postcode referring a municipality</td></tr></tr></table> |
 | Query parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td></td></tr><tr><td>403 Forbidden</td><td>string</td><td></td></tr><tr><td>404 Not Found</td><td>string</td><td></td></tr><tr><td>500 Internal Server Error</td><td>string</td><td></td></tr></table> |
+| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td>The list of police officers</td></tr><tr><td>400 Bad Request</td><td>string</td><td>Text message regarding why the request is malformed, usually caused by missing data or malformed data in body</td></tr><tr><td>403 Forbidden</td><td>string</td><td>Text message warning the user it is not authorized to use the service</td></tr><tr><td>404 Not Found</td><td>string</td><td>Warning if unable to identify the municipality</td></tr><tr><td>500 Internal Server Error</td><td>string</td><td>Text message regarding all internal errors not caused by the request format</td></tr></table> |
 
 ### GET /api/dashboard/officers/{postcode}/{badge}
 
 | Parameters | Description |
 | ---- | ---------- |
-| Name | Sign-up service for users |
-| Description | /api/dashboard/officers/{postcode}/{badge} |
+| Name | GET /api/dashboard/officers/{postcode}/{badge} |
+| Description | Retrieve a single police officer specified by its badge ID from the specified municipality |
 | Resource URI | /api/dashboard/officers/{postcode}/{badge} |
 | Method | GET |
-| Request Content Type | ----- |
-| Response Content Type | ---- |
-| Request body | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Path parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Query parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td></td></tr><tr><td>403 Forbidden</td><td>string</td><td></td></tr><tr><td>404 Not Found</td><td>string</td><td></td></tr><tr><td>500 Internal Server Error</td><td>string</td><td></td></tr></table> |
+| Request Content Type |  |
+| Response Content Type | <table><tr><td>application/text</td></tr><tr><td>application/json</td></tr></table> |
+| Request header | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>'Cookie'</td><td>string</td><td>Token authorization of the user</td></tr></table> |
+| Request body | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Path parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>postcode</td><td>string</td><td>The postcode referring a municipality</td><tr><td>badge</td><td>string</td><td>The badge referring a police officer</td></tr></tr></table> |
+| Query parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td>The retrieved police officer</td></tr><tr><td>403 Forbidden</td><td>string</td><td>Text message warning the user it is not authorized to use the service</td></tr><tr><td>404 Not Found</td><td>string</td><td>Warning if unable to identify the municipality</td></tr><tr><td>500 Internal Server Error</td><td>string</td><td>Text message regarding all internal errors not caused by the request format</td></tr></table> |
 
 ### PUT /api/dashboard/officers/{postcode}/{badge}
 
 | Parameters | Description |
 | ---- | ---------- |
-| Name | Sign-up service for users |
-| Description | /api/dashboard/officers/{postcode}/{badge} |
+| Name | PUT /api/dashboard/officers/{postcode}/{badge} |
+| Description | Update a single police officer specified by its badge ID from the specified municipality |
 | Resource URI | /api/dashboard/officers/{postcode}/{badge} |
 | Method | PUT |
-| Request Content Type | ----- |
-| Response Content Type | ---- |
-| Request body | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Path parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Query parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td></td></tr><tr><td>403 Forbidden</td><td>string</td><td></td></tr><tr><td>404 Not Found</td><td>string</td><td></td></tr><tr><td>500 Internal Server Error</td><td>string</td><td></td></tr></table> |
+| Request Content Type | application/json |
+| Response Content Type | <table><tr><td>application/text</td></tr><tr><td>application/json</td></tr></table> |
+| Request header | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>'Cookie'</td><td>string</td><td>Token authorization of the user</td></tr></table> |
+| Request body | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>name</td><td>string</td><td>The name of the police officer</td></tr></tr><td>email</td><td>string w/ format</td><td>The email of the police officer</td></tr></tr><td>password</td><td>string w/ constraints</td><td>The password of the police officer</td></tr></tr></table> |
+| Path parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>postcode</td><td>string</td><td>The postcode referring a municipality</td><tr><td>badge</td><td>string</td><td>The badge referring a police officer</td></tr></tr></table> |
+| Query parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td>The updated police officer</td></tr><tr><td>400 Bad Request</td><td>string</td><td>Text message regarding why the request is malformed, usually caused by missing data or malformed data in body</td></tr><tr><td>403 Forbidden</td><td>string</td><td>Text message warning the user it is not authorized to use the service</td></tr><tr><td>404 Not Found</td><td>string</td><td>Warning if unable to identify the municipality</td></tr><tr><td>500 Internal Server Error</td><td>string</td><td>Text message regarding all internal errors not caused by the request format</td></tr></table> |
 
 ### DELETE /api/dashboard/officers/{postcode}/{badge}
 
 | Parameters | Description |
 | ---- | ---------- |
-| Name | Sign-up service for users |
-| Description | /api/dashboard/officers/{postcode}/{badge} |
+| Name | DELETE /api/dashboard/officers/{postcode}/{badge} |
+| Description | Delete a single police officer specified by its badge ID from the specified municipality |
 | Resource URI | /api/dashboard/officers/{postcode}/{badge} |
 | Method | DELETE |
-| Request Content Type | ----- |
-| Response Content Type | ---- |
-| Request body | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Path parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Query parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td></td></tr><tr><td>403 Forbidden</td><td>string</td><td></td></tr><tr><td>404 Not Found</td><td>string</td><td></td></tr><tr><td>500 Internal Server Error</td><td>string</td><td></td></tr></table> |
+| Request Content Type |  |
+| Response Content Type | <table><tr><td>application/text</td></tr><tr><td>application/json</td></tr></table> |
+| Request header | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>'Cookie'</td><td>string</td><td>Token authorization of the user</td></tr></table> |
+| Request body | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Path parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>postcode</td><td>string</td><td>The postcode referring a municipality</td><tr><td>badge</td><td>string</td><td>The badge referring a police officer</td></tr></tr></table> |
+| Query parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td>The deleted police officer</td></tr><tr><td>403 Forbidden</td><td>string</td><td>Text message warning the user it is not authorized to use the service</td></tr><tr><td>404 Not Found</td><td>string</td><td>Warning if unable to identify the municipality</td></tr><tr><td>500 Internal Server Error</td><td>string</td><td>Text message regarding all internal errors not caused by the request format</td></tr></table> |
 
 ### GET /api/dashboard/tasks/officers/{postcode}/jobs
 
 | Parameters | Description |
 | ---- | ---------- |
-| Name | Sign-up service for users |
-| Description | /api/dashboard/sensors/{postcode}/{address}/{position} |
-| Resource URI | /api/dashboard/sensors/{postcode}/{address}/{position} |
+| Name | GET /api/dashboard/tasks/officers/{postcode}/jobs |
+| Description | Retrieve all tasks assigned to police officers from the specified municipality |
+| Resource URI | /api/dashboard/tasks/officers/{postcode}/jobs |
 | Method | GET |
-| Request Content Type | ----- |
-| Response Content Type | ---- |
-| Request body | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Path parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Query parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td></td></tr><tr><td>403 Forbidden</td><td>string</td><td></td></tr><tr><td>404 Not Found</td><td>string</td><td></td></tr><tr><td>500 Internal Server Error</td><td>string</td><td></td></tr></table> |
+| Request Content Type |  |
+| Response Content Type | <table><tr><td>application/text</td></tr><tr><td>application/json</td></tr></table> |
+| Request header | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>'Cookie'</td><td>string</td><td>Token authorization of the user</td></tr></table> |
+| Request body | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Path parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>postcode</td><td>string</td><td>The postcode referring a municipality</td></tr></table> |
+| Query parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td>The list of tasks/jobs</td></tr><tr><td>403 Forbidden</td><td>string</td><td>Text message warning the user it is not authorized to use the service</td></tr><tr><td>404 Not Found</td><td>string</td><td>Warning if unable to identify the municipality</td></tr><tr><td>500 Internal Server Error</td><td>string</td><td>Text message regarding all internal errors not caused by the request format</td></tr></table> |
 
 ### POST /api/dashboard/tasks/officers/{postcode}/{badge}/job
 
 | Parameters | Description |
 | ---- | ---------- |
-| Name | Sign-up service for users |
-| Description | /api/dashboard/sensors/{postcode}/{address}/{position} |
-| Resource URI | /api/dashboard/sensors/{postcode}/{address}/{position} |
+| Name | POST /api/dashboard/tasks/officers/{postcode}/{badge}/job |
+| Description | Assign a new task to a specific police officer from the specified municipality |
+| Resource URI | /api/dashboard/tasks/officers/{postcode}/{badge}/job |
 | Method | POST |
-| Request Content Type | ----- |
-| Response Content Type | ---- |
-| Request body | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Path parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Query parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td></td></tr><tr><td>403 Forbidden</td><td>string</td><td></td></tr><tr><td>404 Not Found</td><td>string</td><td></td></tr><tr><td>500 Internal Server Error</td><td>string</td><td></td></tr></table> |
+| Request Content Type | application/json |
+| Response Content Type | <table><tr><td>application/text</td></tr><tr><td>application/json</td></tr></table> |
+| Request header | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>'Cookie'</td><td>string</td><td>Token authorization of the user</td></tr></table> |
+| Request body | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr><td>address</td><td>string</td><td>The parking place in which the violation occurred</td></tr></tr><tr><td>date</td><td>Date/string</td><td>The date at which the violation occurred</td></tr></tr><tr><td>status</td><td>string</td><td>The status of the violation</td></tr></tr></table> |
+| Path parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>postcode</td><td>string</td><td>The postcode referring a municipality</td><tr><td>badge</td><td>string</td><td>The badge referring a police officer</td></tr></tr></table> |
+| Query parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td>The added task/job</td></tr><tr><td>400 Bad Request</td><td>string</td><td>Text message regarding why the request is malformed, usually caused by missing data or malformed data in body</td></tr><tr><td>403 Forbidden</td><td>string</td><td>Text message warning the user it is not authorized to use the service</td></tr><tr><td>404 Not Found</td><td>string</td><td>Warning if unable to identify the municipality</td></tr><tr><td>500 Internal Server Error</td><td>string</td><td>Text message regarding all internal errors not caused by the request format</td></tr></table> |
 
 ### GET /api/dashboard/tasks/officers/{postcode}/{badge}/jobs
 
 | Parameters | Description |
 | ---- | ---------- |
-| Name | Sign-up service for users |
-| Description | /api/dashboard/sensors/{postcode}/{address}/{position} |
-| Resource URI | /api/dashboard/sensors/{postcode}/{address}/{position} |
+| Name | GET /api/dashboard/tasks/officers/{postcode}/{badge}/jobs |
+| Description | Retrieve all tasks assigned to a single police officer |
+| Resource URI | /api/dashboard/tasks/officers/{postcode}/{badge}/jobs |
 | Method | GET |
-| Request Content Type | ----- |
-| Response Content Type | ---- |
-| Request body | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Path parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Query parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td></td></tr><tr><td>403 Forbidden</td><td>string</td><td></td></tr><tr><td>404 Not Found</td><td>string</td><td></td></tr><tr><td>500 Internal Server Error</td><td>string</td><td></td></tr></table> |
+| Request Content Type |  |
+| Response Content Type | <table><tr><td>application/text</td></tr><tr><td>application/json</td></tr></table> |
+| Request header | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>'Cookie'</td><td>string</td><td>Token authorization of the user</td></tr></table> |
+| Request body | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Path parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>postcode</td><td>string</td><td>The postcode referring a municipality</td><tr><td>badge</td><td>string</td><td>The badge referring a police officer</td></tr></tr></table> |
+| Query parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td>The list of tasks/jobs assigned to the police officer</td></tr><tr><td>403 Forbidden</td><td>string</td><td>Text message warning the user it is not authorized to use the service</td></tr><tr><td>404 Not Found</td><td>string</td><td>Warning if unable to identify the municipality</td></tr><tr><td>500 Internal Server Error</td><td>string</td><td>Text message regarding all internal errors not caused by the request format</td></tr></table> |
 
 ### POST /api/dashboard/tasks/parkingplaces/update
 
 | Parameters | Description |
 | ---- | ---------- |
-| Name | Sign-up service for users |
-| Description | /api/dashboard/sensors/{postcode}/{address}/{position} |
-| Resource URI | /api/dashboard/sensors/{postcode}/{address}/{position} |
+| Name | POST /api/dashboard/tasks/parkingplaces/update |
+| Description | Receive updates from a parking place |
+| Resource URI | /api/dashboard/tasks/parkingplaces/update |
 | Method | POST |
-| Request Content Type | ----- |
-| Response Content Type | ---- |
-| Request body | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Path parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Query parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td></td></tr><tr><td>403 Forbidden</td><td>string</td><td></td></tr><tr><td>404 Not Found</td><td>string</td><td></td></tr><tr><td>500 Internal Server Error</td><td>string</td><td></td></tr></table> |
+| Request Content Type | application/json |
+| Response Content Type | <table><tr><td>application/text</td></tr><tr><td>application/json</td></tr></table> |
+| Request header | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr><td>'Cookie'</td><td>string</td><td>Token authorization of the sensor</td></tr></table> |
+| Request body | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr><td></td>licensePlate<td></td>string<td></td>The license plate as recognized by the sensors</tr><tr><td>direction</td><td>string</td><td>Specified direction of the car, if entering or leaving the parking place</td></tr></tr></table> |
+| Path parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Query parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>status</td><td>Legit car enters in the parking place</td></tr><tr><td>401 Unhauthorized</td><td>JSON</td><td>Unhauthorized vehicle entered the parking place, a JSON violation object is sent back</td></tr><tr><tr><td>304 Not Modified</td><td>string</td><td>Legit car leaves from an occupied parking place</td></tr><tr><tr><td>403 Forbidden</td><td>string</td><td>Text message warning the user it is not authorized to use the service</td></tr><tr><td>404 Not Found</td><td>string</td><td>Warning if unable to identify the municipality</td></tr><tr><td>500 Internal Server Error</td><td>string</td><td>Text message regarding all internal errors not caused by the request format</td></tr></table> |
 
 ### POST /api/dashboard/tasks/officers/resolve
 
 | Parameters | Description |
 | ---- | ---------- |
-| Name | Sign-up service for users |
-| Description | /api/dashboard/sensors/{postcode}/{address}/{position} |
-| Resource URI | /api/dashboard/sensors/{postcode}/{address}/{position} |
+| Name | POST /api/dashboard/tasks/officers/resolve |
+| Description | Let a police officer write the result of a violation resolution |
+| Resource URI | /api/dashboard/tasks/officers/resolve |
 | Method | POST |
-| Request Content Type | ----- |
-| Response Content Type | ---- |
-| Request body | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Path parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Query parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td></td></tr><tr><td>403 Forbidden</td><td>string</td><td></td></tr><tr><td>404 Not Found</td><td>string</td><td></td></tr><tr><td>500 Internal Server Error</td><td>string</td><td></td></tr></table> |
+| Request Content Type | application/json |
+| Response Content Type | application/json |
+| Request body | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr><td>jobId</td><td>string</td><td>The id of the task/job the police officer has resolved</td></tr></tr></table> |
+| Path parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Query parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td>The resolved violation</td></tr><tr><td>400 Bad Request</td><td>string</td><td>Text message regarding why the request is malformed, usually caused by missing data or malformed data in body</td></tr></table> |
 
 ### GET /
 
 | Parameters | Description |
 | ---- | ---------- |
-| Name | Sign-up service for users |
-| Description | /api/dashboard/sensors/{postcode}/{address}/{position} |
-| Resource URI | /api/dashboard/sensors/{postcode}/{address}/{position} |
+| Name | GET / |
+| Description | Retrieve the home page of the system |
+| Resource URI | / |
 | Method | GET |
-| Request Content Type | ----- |
-| Response Content Type | ---- |
-| Request body | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Path parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Query parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>JSON</td><td></td></tr><tr><td>403 Forbidden</td><td>string</td><td></td></tr><tr><td>404 Not Found</td><td>string</td><td></td></tr><tr><td>500 Internal Server Error</td><td>string</td><td></td></tr></table> |
+| Request Content Type |  |
+| Response Content Type | application/html |
+| Request body | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Path parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Query parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr></tr><td>200 OK</td><td>HTML</td><td>Retrieve the page</td></tr></table> |
 
 ### GET /request
 
 | Parameters | Description |
 | ---- | ---------- |
-| Name | Sign-up service for users |
-| Description | /api/dashboard/sensors/{postcode}/{address}/{position} |
-| Resource URI | /api/dashboard/sensors/{postcode}/{address}/{position} |
+| Name | GET /request |
+| Description | Retrieve the request page for booking parking places |
+| Resource URI | /request |
 | Method | GET |
-| Request Content Type | ----- |
-| Response Content Type | ---- |
-| Request body | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Path parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Query parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr><td>200 OK</td></tr></tr></table> |
+| Request Content Type |  |
+| Response Content Type | application/html |
+| Request body | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Path parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Query parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr><td>200 OK</td><td>HTML</td><td>Retrieve the page</td></tr></tr></table> |
 
 ### GET /route
 
 | Parameters | Description |
 | ---- | ---------- |
-| Name | Sign-up service for users |
-| Description | /api/dashboard/sensors/{postcode}/{address}/{position} |
-| Resource URI | /api/dashboard/sensors/{postcode}/{address}/{position} |
+| Name | GET /route |
+| Description | Retrieve the map route after payment successful |
+| Resource URI | /route |
 | Method | GET |
-| Request Content Type | ----- |
-| Response Content Type | ---- |
-| Request body | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Path parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Query parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr><td>200 OK</td></tr></tr></table> |
+| Request Content Type |  |
+| Response Content Type | application/html |
+| Request body | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Path parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Query parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th></tr><td>startingLat</td><td>number</td><td>Latitude of the starting location</td></tr></tr><td>startingLng</td><td>number</td><td>Longitude of the starting location</td></tr></tr><td>targetLat</td><td>number</td><td>Latitude of the target location</td></tr></tr><td>targetLng</td><td>number</td><td>Longitude of the target location</td></tr></tr></table> |
+| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr><td>200 OK</td><td>HTML</td><td>Retrieve the page</td></tr></tr></table> |
 
 ### GET /login
 
 | Parameters | Description |
 | ---- | ---------- |
-| Name | Sign-up service for users |
-| Description | /api/dashboard/sensors/{postcode}/{address}/{position} |
-| Resource URI | /api/dashboard/sensors/{postcode}/{address}/{position} |
+| Name | GET /login |
+| Description | Retrieve the login page from the system |
+| Resource URI | /login |
 | Method | GET |
-| Request Content Type | ----- |
-| Response Content Type | ---- |
-| Request body | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Path parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Query parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr><td>200 OK</td></tr></tr></table> |
+| Request Content Type |  |
+| Response Content Type | application/html |
+| Request body | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Path parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Query parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr><td>200 OK</td><td>HTML</td><td>Retrieve the page</td></tr></tr></table> |
 
 ### GET /register
 
 | Parameters | Description |
 | ---- | ---------- |
-| Name | Sign-up service for users |
-| Description | /api/dashboard/sensors/{postcode}/{address}/{position} |
-| Resource URI | /api/dashboard/sensors/{postcode}/{address}/{position} |
+| Name | GET /register |
+| Description | Retrieve the sign-up page from the system |
+| Resource URI | /register |
 | Method | GET |
-| Request Content Type | ----- |
-| Response Content Type | ---- |
-| Request body | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Path parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Query parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr><td>200 OK</td></tr></tr></table> |
+| Request Content Type |  |
+| Response Content Type | application/html |
+| Request body | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Path parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Query parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr><td>200 OK</td><td>HTML</td><td>Retrieve the page</td></tr></tr></table> |
 
 ### GET /dashboard
 
 | Parameters | Description |
 | ---- | ---------- |
-| Name | Sign-up service for users |
-| Description | /api/dashboard/sensors/{postcode}/{address}/{position} |
-| Resource URI | /api/dashboard/sensors/{postcode}/{address}/{position} |
+| Name | GET /dashboard |
+| Description | Retrieve the dashboard page from the system |
+| Resource URI | /dashboard |
 | Method | GET |
-| Request Content Type | ----- |
-| Response Content Type | ---- |
-| Request body | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Path parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Query parameters | <table><tr><th>Parameters</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
-| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr><td>200 OK</td></tr></tr></table> |
+| Request Content Type |  |
+| Response Content Type | application/html |
+| Request body | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Path parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Query parameters | <table><tr><th>Parameter</th><th>Type</th><th>Description</th><tr></tr></tr></table> |
+| Response body | <table><tr><th>HTTP Status code</th><th>Type</th><th>Description</th><tr><td>200 OK</td><td>HTML</td><td>Retrieve the page</td></tr></tr></table> |
 
 
 ### Models
@@ -707,46 +720,88 @@ RESTful API for the Unicam SPM project "Pick-a-Park"
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
-| id | object |  | No |
+| name | string | The name of the user | Yes |
+| email | string | The email of the user | Yes |
+| password | string | The password of the user | Yes |
+| date | Date | The registration date of the user | No |
+| privileges | number | The level of permission | Yes |
+| domain | string | The municipality of domain of the user | Yes |
 
 #### Request
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
-| id | object |  | No |
+| startingLocation | object | The pair lat,lng of the starting location | Yes |
+| targetLocation | object | The pair lat,lng of the target location | Yes |
+| duration | number | The amount of time the car will be parked | Yes |
+| licensePlate | string | The license plate of the car that will park | Yes |
+| assignedplace | object | Structure to contain the selected parking place nearest to the destination | No |
+| date | Date | The date at which the request took place | Yes |
+| status | string | The current status of the parking place | No |
 
 #### Transaction
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
-| id | object |  | No |
+| id | object | The id of the transaction | Yes |
+| intent | string | Paypal field about the intent | Yes |
+| purchase_units | object | The purchased items and their price | Yes |
+| payer | object | Information about the payer | Yes |
+| create_time | Date | The date at which the transaction has been created | Yes |
+| update_time | Date | The date of any update regarding this transaction (i.e. postponed payments) | No |
+| links | object | Any link to be redirected to after payment | Yes |
+| status | string | The current status of the transaction, pending, paid or cancelled | No |
 
 #### Municipality
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
-| id | object |  | No |
+| name | string | The name of the municipality | Yes |
+| province | string | The province of the municipality | Yes |
+| region | string | The region of the municipality | Yes |
+| postcode | string | The postcode of the municipality | Yes |
+| location | object | Lat and lng pair of the location of the municipality | Yes |
+| pricePerMinute | number | The price that municipality charges parking places | Yes |
+| date | Date | The date at which the municipality has been added to the system | Yes |
 
 #### ParkingPlace
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
-| id | object |  | No |
+| municipality | string | The id of the municipality where the parking place is located | Yes |
+| location | object | Lat,lng and street address of the parking place | Yes |
+| date | Date | The date at which the parking place has been added to the system | Yes |
+| status | string | The status of the parking place, if FREE of OCCUPIED | Yes |
 
 #### Sensor
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
-| id | object |  | No |
+| parkingplace | string | The id of the parking place where the sensor is installed | Yes |
+| position | number | The side of the parking place where the sensor is located, 0 is for North side | Yes |
+| ipAddress | string | The ip address of the controller of the sensor | Yes |
+| update | object | Any possible update sent from the sensor | No |
+| date | Date | The date at which the sensor has been added | Yes |
+| status | string | The status of the sensor, if WORKING or needs maintenance | Yes |
 
 #### PoliceOfficer
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
-| id | object |  | No |
+| municipality | string | The id of the municipality where the police officer is located | Yes |
+| name | string | The name of the police officer | Yes |
+| email | string | The email of the police officer | Yes |
+| password | string | The password of the police officer | Yes |
+| badge | string | The badge of the police officer | Yes |
+| date | Date | The date at which the police officer has been added to the municipality | Yes |
+| status | string | Distinguish if the police officer is resolving a task/job or it's FREE | Yes |
 
 #### Job
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
-| id | object |  | No |
+| municipality | string | The id of the municipality under which the violation occurred | Yes |
+| policeOfficer | string | The id of the dispatched police officer to solve the violation | Yes |
+| parkingPlace | string | The id of the involved parking place | Yes |
+| date | Date | The date when the violation occurred | Yes |
+| status | string | The current status of the violation, if ON GOING or RESOLVED | Yes |
