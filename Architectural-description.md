@@ -1,5 +1,5 @@
 
-![Architectural description pick a park](https://user-images.githubusercontent.com/26809572/75464289-e4f16c80-597e-11ea-8696-bf7144404435.jpg)
+![Architectural description pick a park](https://user-images.githubusercontent.com/26809572/75791601-b56aa780-5d64-11ea-9cb8-16fbd1f5053d.jpg)
 
 The system is constituted by 4 main components: the Web Interface, the clients, the physical parking places and the Database.
 Each of these components can be considered as a macro component containing other sub-components. For instance the Web Interface contains all the main pages that are used to interact with clients.
